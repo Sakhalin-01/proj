@@ -1,4 +1,9 @@
-< !doctype html>
-<html><body>
-<h1>LAN Control</h1>
-</html></body>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LAN Control</title><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#e9f1ff;background:#0b1020}*{box-sizing:border-box}body{margin:0;padding:22px;max-width:720px;margin:auto}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:26px;margin:0}small,.muted{color:#94a3b8}.pill{border-radius:30px;padding:7px 12px;background:#1d3146;color:#7ee3c1;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.card{background:#171f33;border:1px solid #29344d;border-radius:18px;padding:18px}.num{font-size:32px;font-weight:800;margin-top:7px}.item{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a3549;padding:15px 0}.item:last-child{border:0}.online{color:#65e3a2}.offline{color:#ff8b91}button{background:#487bff;color:white;border:0;border-radius:12px;padding:14px 18px;font-weight:700;width:100%;cursor:pointer;margin:16px 0}h2{font-size:18px}footer{font-size:12px;color:#94a3b8;line-height:1.5;margin-top:20px}
+</style></head><body><header><div><h1>⚡ LAN Control</h1><small>Мобильная админ-панель · v2</small></div><span class="pill">DEMO</span></header><div class="grid"><div class="card"><small>Устройства</small><div class="num">4</div></div><div class="card"><small>Доступны (демо)</small><div class="num" id="count">3</div></div></div><section class="card"><h2>Устройства сети</h2><div id="devices"></div></section><button onclick="refresh()">↻ Обновить демо-статусы</button><p class="muted" id="updated">Статусы демонстрационные</p><footer>⚠️ Это макет. Он не сканирует локальную сеть и не управляет компьютерами. Для реальных данных нужен защищённый агент внутри сети.</footer><script>
+const devices=[['🖥️','Рабочий ПК','192.168.1.20'],['🖨️','Canon MF450','192.168.1.50'],['🗄️','Windows Server','192.168.1.10'],['🌐','Keenetic','192.168.1.1']];
+function render(status){document.getElementById('devices').innerHTML=devices.map((d,i)=>'<div class="item"><div><strong>'+d[0]+' '+d[1]+'</strong><br><small>'+d[2]+'</small></div><span class="'+(status[i]?'online':'offline')+'">'+(status[i]?'● Online':'● Offline')+'</span></div>').join('');document.getElementById('count').textContent=status.filter(Boolean).length}
+function refresh(){render(devices.map(()=>Math.random()>.25));document.getElementById('updated').textContent='Демо обновлено: '+new Date().toLocaleTimeString('ru-RU')}
+render([true,false,true,true]);
+</script></body></html>
